@@ -1,0 +1,6 @@
+(tests
+ (names test_cel test_eval test_proto test_conformance)
+ (libraries cel cel-proto alcotest)
+ (deps
+  (glob_files cel-spec/*.textproto)
+  (glob_files_rec cel-spec/proto/**.proto)))

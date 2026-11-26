@@ -1,0 +1,43 @@
+(rule
+ (target wkt_sources.ml)
+ (deps
+  wkt/google/protobuf/any.proto
+  wkt/google/protobuf/duration.proto
+  wkt/google/protobuf/empty.proto
+  wkt/google/protobuf/field_mask.proto
+  wkt/google/protobuf/struct.proto
+  wkt/google/protobuf/timestamp.proto
+  wkt/google/protobuf/wrappers.proto
+ )
+ (action
+  (with-stdout-to
+   %{target}
+   (progn
+    (echo "let files = [\n")
+    (echo "  (\"google/protobuf/any.proto\", {wkt|")
+    (cat wkt/google/protobuf/any.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/duration.proto\", {wkt|")
+    (cat wkt/google/protobuf/duration.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/empty.proto\", {wkt|")
+    (cat wkt/google/protobuf/empty.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/field_mask.proto\", {wkt|")
+    (cat wkt/google/protobuf/field_mask.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/struct.proto\", {wkt|")
+    (cat wkt/google/protobuf/struct.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/timestamp.proto\", {wkt|")
+    (cat wkt/google/protobuf/timestamp.proto)
+    (echo "|wkt});\n")
+    (echo "  (\"google/protobuf/wrappers.proto\", {wkt|")
+    (cat wkt/google/protobuf/wrappers.proto)
+    (echo "|wkt});\n")
+    (echo "]\n")))))
+
+(library
+ (name cel_proto)
+ (public_name cel-proto)
+ (libraries cel ocaml-protoc.compiler-lib pbrt))

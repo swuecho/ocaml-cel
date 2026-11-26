@@ -1,0 +1,4 @@
+(library
+ (name cel)
+ (public_name cel)
+ (libraries re))
